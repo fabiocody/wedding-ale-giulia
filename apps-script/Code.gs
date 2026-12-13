@@ -42,6 +42,10 @@ function setup() {
   g.getRange('H1').setValue('Come compilare: una riga per persona. "gruppo" = stessa parola per chi risponde insieme (es. Famiglia Rossi); lascialo vuoto se \u00e8 solo. "accompagnatore" = scrivi SI se ha diritto a un +1. L\'id si compila da solo.')
     .setFontStyle('italic').setWrap(false);
   g.setColumnWidths(1, 1, 90); g.setColumnWidths(2, 3, 150); g.setColumnWidth(5, 120); g.setColumnWidth(6, 110);
+  // menu a tendina SI/NO sulla colonna "accompagnatore" (vuoto = nessun +1)
+  g.getRange('E2:E1000').setDataValidation(SpreadsheetApp.newDataValidation()
+    .requireValueInList(['SI', 'NO'], true).setAllowInvalid(false)
+    .setHelpText('SI = ha diritto a un accompagnatore. Lascia vuoto o NO altrimenti.').build());
 
   r.getRange(1, 1, 1, RESP_HEADERS.length).setValues([RESP_HEADERS]).setFontWeight('bold').setBackground('#f7e5dd');
   r.setFrozenRows(1);
