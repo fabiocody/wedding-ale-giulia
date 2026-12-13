@@ -143,7 +143,11 @@
       banner(),
       h('h3', {}, 'Ci sarai?'),
       h('p', { class: 'hint', id: 'rsvp-hint' }, 'Cerca il tuo nome o cognome: se siete una famiglia o una coppia potrai rispondere per tutti insieme.'),
-      h('label', { class: 'field', for: 'rsvp-q' }, h('span', {}, 'Nome o cognome'), input),
+      h('ol', { class: 'steps', 'aria-label': 'Come fare' },
+        h('li', {}, h('b', {}, 'Scrivi il tuo cognome'), h('small', {}, 'Basta il cognome, anche solo le prime lettere.')),
+        h('li', {}, h('b', {}, 'Tocca il tuo nome'), h('small', {}, 'Lo trovi nell’elenco che appare qui sotto.')),
+        h('li', {}, h('b', {}, 'Rispondi per tutti'), h('small', {}, 'Segna chi ci sarà tra le persone che vedi, poi premi “Invia conferma”.'))),
+      h('label', { class: 'field', for: 'rsvp-q' }, h('span', {}, 'Il tuo cognome (o nome)'), input),
       status, list
     );
   }
