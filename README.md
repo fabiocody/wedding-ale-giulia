@@ -45,7 +45,7 @@ Con `apiUrl` vuoto in `js/config.js` l'RSVP funziona in **modalità demo** (invi
 | colonna | cosa scrivere |
 |---|---|
 | `id` | **lascia vuoto**, si compila da solo |
-| `nome`, `cognome` | una riga per persona (anche bambini) |
+| `nome` | nome e cognome insieme (es. `Mario Rossi`), una riga per persona (anche bambini) |
 | `gruppo` | stessa etichetta per chi risponde insieme (es. `Famiglia Rossi`). Vuoto = persona singola. **Viene mostrata nei risultati di ricerca** per distinguere omonimi, quindi usa etichette neutre |
 | `accompagnatore` | menu a tendina: `SI` se quella persona ha diritto a un +1, altrimenti vuoto o `NO` |
 

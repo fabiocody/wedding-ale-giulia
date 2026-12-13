@@ -2,7 +2,7 @@
  * Backend RSVP - Google Apps Script collegato a un Google Sheet.
  *
  * Fogli:
- *  - "Invitati"  (li compili tu): id | nome | cognome | gruppo | accompagnatore | risposta (formula automatica)
+ *  - "Invitati"  (li compili tu): id | nome (nome e cognome) | gruppo | accompagnatore | risposta (formula automatica)
  *  - "Risposte"  (scritto dal sito): una riga per persona, sempre aggiornata all'ultima risposta
  *  - "Riepilogo" (formule): totali a colpo d'occhio
  *
@@ -17,7 +17,7 @@ const MIN_QUERY = 3;
 const MAX_RESULTS = 8;
 const TZ = 'Europe/Rome';
 
-const RESP_HEADERS = ['id', 'nome', 'cognome', 'tipo', 'gruppo', 'partecipa', 'restrizioni alimentari', 'accompagna', 'contatto', 'messaggio', 'aggiornato il'];
+const RESP_HEADERS = ['id', 'nome', 'tipo', 'gruppo', 'partecipa', 'restrizioni alimentari', 'accompagna', 'messaggio', 'aggiornato il'];
 
 /* ============ Setup (da eseguire una volta) ============ */
 
@@ -35,22 +35,23 @@ function setup() {
   const first = ss.getSheetByName('Foglio1') || ss.getSheetByName('Foglio 1') || ss.getSheetByName('Sheet1');
   if (first && ss.getSheets().length > 1) ss.deleteSheet(first);
 
-  g.getRange('A1:E1').setValues([['id', 'nome', 'cognome', 'gruppo', 'accompagnatore']]);
-  setFormula_(g.getRange('F1'), '=ARRAYFORMULA({"risposta"; IF(A2:A="",,IFERROR(VLOOKUP(A2:A,' + SHEET_RESP + '!A:F,6,FALSE),"In attesa"))})');
-  g.getRange('A1:F1').setFontWeight('bold').setBackground('#f7e5dd');
+  g.getRange('A1:D1').setValues([['id', 'nome', 'gruppo', 'accompagnatore']]);
+  setFormula_(g.getRange('E1'), '=ARRAYFORMULA({"risposta"; IF(A2:A="",,IFERROR(VLOOKUP(A2:A,' + SHEET_RESP + '!A:E,5,FALSE),"In attesa"))})');
+  g.getRange('A1:E1').setFontWeight('bold').setBackground('#f7e5dd');
   g.setFrozenRows(1);
-  g.getRange('H1').setValue('Come compilare: una riga per persona. "gruppo" = stessa parola per chi risponde insieme (es. Famiglia Rossi); lascialo vuoto se \u00e8 solo. "accompagnatore" = scrivi SI se ha diritto a un +1. L\'id si compila da solo.')
+  g.getRange('G1').setValue('Come compilare: una riga per persona, "nome" = nome e cognome insieme (es. Mario Rossi). "gruppo" = stessa parola per chi risponde insieme (es. Famiglia Rossi); lascialo vuoto se \u00e8 solo. "accompagnatore" = scrivi SI se ha diritto a un +1. L\'id si compila da solo.')
     .setFontStyle('italic').setWrap(false);
-  g.setColumnWidths(1, 1, 90); g.setColumnWidths(2, 3, 150); g.setColumnWidth(5, 120); g.setColumnWidth(6, 110);
+  g.setColumnWidth(1, 90); g.setColumnWidth(2, 220); g.setColumnWidth(3, 160); g.setColumnWidth(4, 120); g.setColumnWidth(5, 110);
   // menu a tendina SI/NO sulla colonna "accompagnatore" (vuoto = nessun +1)
-  g.getRange('E2:E1000').setDataValidation(SpreadsheetApp.newDataValidation()
+  g.getRange('A2:Z1000').clearDataValidations();
+  g.getRange('D2:D1000').setDataValidation(SpreadsheetApp.newDataValidation()
     .requireValueInList(['SI', 'NO'], true).setAllowInvalid(false)
     .setHelpText('SI = ha diritto a un accompagnatore. Lascia vuoto o NO altrimenti.').build());
 
   r.getRange(1, 1, 1, RESP_HEADERS.length).setValues([RESP_HEADERS]).setFontWeight('bold').setBackground('#f7e5dd');
   r.setFrozenRows(1);
-  r.setColumnWidths(1, 1, 90); r.setColumnWidths(2, 3, 130); r.setColumnWidth(7, 240); r.setColumnWidth(8, 140); r.setColumnWidth(9, 160); r.setColumnWidth(10, 280); r.setColumnWidth(11, 130);
-  const rng = r.getRange('F2:F');
+  r.setColumnWidth(1, 90); r.setColumnWidth(2, 220); r.setColumnWidth(3, 130); r.setColumnWidth(4, 160); r.setColumnWidth(5, 90); r.setColumnWidth(6, 260); r.setColumnWidth(7, 160); r.setColumnWidth(8, 300); r.setColumnWidth(9, 130);
+  const rng = r.getRange('E2:E');
   r.setConditionalFormatRules([
     SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('SI').setBackground('#d9ead3').setRanges([rng]).build(),
     SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('NO').setBackground('#f4cccc').setRanges([rng]).build()
@@ -59,11 +60,11 @@ function setup() {
   s.clear();
   const rows = [
     ['Persone in lista', '=COUNTA(' + SHEET_GUESTS + '!B2:B)'],
-    ['Hanno risposto SI (accompagnatori inclusi)', '=COUNTIF(' + SHEET_RESP + '!F2:F,"SI")'],
-    ['  di cui accompagnatori', '=COUNTIFS(' + SHEET_RESP + '!D2:D,"Accompagnatore",' + SHEET_RESP + '!F2:F,"SI")'],
-    ['Hanno risposto NO', '=COUNTIF(' + SHEET_RESP + '!F2:F,"NO")'],
-    ['Invitati ancora in attesa', '=COUNTIF(' + SHEET_GUESTS + '!F2:F,"In attesa")'],
-    ['Presenti con restrizioni alimentari', '=COUNTIFS(' + SHEET_RESP + '!F2:F,"SI",' + SHEET_RESP + '!G2:G,"<>")']
+    ['Hanno risposto SI (accompagnatori inclusi)', '=COUNTIF(' + SHEET_RESP + '!E2:E,"SI")'],
+    ['  di cui accompagnatori', '=COUNTIFS(' + SHEET_RESP + '!C2:C,"Accompagnatore",' + SHEET_RESP + '!E2:E,"SI")'],
+    ['Hanno risposto NO', '=COUNTIF(' + SHEET_RESP + '!E2:E,"NO")'],
+    ['Invitati ancora in attesa', '=COUNTIF(' + SHEET_GUESTS + '!E2:E,"In attesa")'],
+    ['Presenti con restrizioni alimentari', '=COUNTIFS(' + SHEET_RESP + '!E2:E,"SI",' + SHEET_RESP + '!F2:F,"<>")']
   ];
   rows.forEach((row, i) => { s.getRange(i + 1, 1).setValue(row[0]); setFormula_(s.getRange(i + 1, 2), row[1]); });
   s.getRange('A1:A6').setFontWeight('bold'); s.setColumnWidth(1, 330);
@@ -134,12 +135,12 @@ function ensureIds_() {
   const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_GUESTS);
   const last = sh.getLastRow();
   if (last < 2) return;
-  const data = sh.getRange(2, 1, last - 1, 3).getValues();
+  const data = sh.getRange(2, 1, last - 1, 2).getValues();
   const used = {};
   data.forEach(r => { if (r[0]) used[String(r[0])] = true; });
   let changed = false;
   data.forEach(r => {
-    if (!r[0] && (r[1] || r[2])) {
+    if (!r[0] && r[1]) {
       let id;
       do { id = Utilities.getUuid().replace(/-/g, '').slice(0, 8); } while (used[id]);
       used[id] = true; r[0] = id; changed = true;
@@ -155,11 +156,11 @@ function readGuests_() {
   const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_GUESTS);
   const last = sh.getLastRow();
   if (last < 2) return [];
-  return sh.getRange(2, 1, last - 1, 5).getValues()
-    .filter(r => r[0] && (r[1] || r[2]))
+  return sh.getRange(2, 1, last - 1, 4).getValues()
+    .filter(r => r[0] && r[1])
     .map(r => ({
-      id: String(r[0]), nome: String(r[1]).trim(), cognome: String(r[2]).trim(), gruppo: String(r[3] || '').trim(),
-      plusOne: norm_(r[4]) === 'si'
+      id: String(r[0]), nome: String(r[1]).replace(/\s+/g, ' ').trim(), gruppo: String(r[2] || '').trim(),
+      plusOne: norm_(r[3]) === 'si'
     }));
 }
 
@@ -180,12 +181,12 @@ function search_(q) {
   const toks = norm_(q).split(' ').filter(Boolean);
   if (toks.join('').length < MIN_QUERY) return { ok: true, results: [] };
   const res = readGuests_()
-    .map(g => ({ g, hay: norm_(g.nome + ' ' + g.cognome) }))
+    .map(g => ({ g, hay: norm_(g.nome) }))
     .filter(x => toks.every(t => x.hay.indexOf(t) !== -1))
     .map(x => ({ g: x.g, score: x.hay.split(' ').some(w => w.indexOf(toks[0]) === 0) ? 0 : 1 }))
-    .sort((a, b) => a.score - b.score || a.g.cognome.localeCompare(b.g.cognome))
+    .sort((a, b) => a.score - b.score || a.g.nome.localeCompare(b.g.nome))
     .slice(0, MAX_RESULTS)
-    .map(x => ({ id: x.g.id, nome: x.g.nome, cognome: x.g.cognome, gruppo: x.g.gruppo }));
+    .map(x => ({ id: x.g.id, nome: x.g.nome, gruppo: x.g.gruppo }));
   return { ok: true, results: res };
 }
 
@@ -195,17 +196,17 @@ function group_(id) {
   if (!me) return { ok: false, error: 'not_found' };
   const key = groupKey_(me);
   const resp = readResponses_();
-  let contact = '', note = '';
+  let note = '';
   const members = guests.filter(g => groupKey_(g) === key).map(g => {
     const a = resp[g.id], p = resp[g.id + '+1'];
-    if (a && !contact) { contact = String(a.vals[8] || ''); note = String(a.vals[9] || ''); }
+    if (a && !note) note = String(a.vals[7] || '');
     return {
-      id: g.id, nome: g.nome, cognome: g.cognome, plusOne: g.plusOne,
-      answer: a ? { attending: String(a.vals[5]), dietary: String(a.vals[6] || '') } : null,
-      plus: p && String(p.vals[5]) === 'SI' ? { name: String(p.vals[1]), dietary: String(p.vals[6] || '') } : null
+      id: g.id, nome: g.nome, plusOne: g.plusOne,
+      answer: a ? { attending: String(a.vals[4]), dietary: String(a.vals[5] || '') } : null,
+      plus: p && String(p.vals[4]) === 'SI' ? { name: String(p.vals[1]), dietary: String(p.vals[5] || '') } : null
     };
   });
-  return { ok: true, members, contact, note };
+  return { ok: true, members, note };
 }
 
 function submit_(b) {
@@ -218,7 +219,7 @@ function submit_(b) {
   guests.filter(g => groupKey_(g) === key).forEach(g => (allowed[g.id] = g));
   if (!Array.isArray(b.members) || !b.members.length || b.members.length > 20) return { ok: false, error: 'bad_request' };
 
-  const contact = clean_(b.contact, 100), note = clean_(b.note, 500);
+  const note = clean_(b.note, 500);
   const now = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm');
   const rows = []; // [id, valori...]
   const removePlus = [];
@@ -227,9 +228,9 @@ function submit_(b) {
     const g = allowed[String(m.id)];
     if (!g) return;
     const att = m.attending === 'SI' ? 'SI' : 'NO';
-    rows.push([g.id, g.nome, g.cognome, 'Invitato', g.gruppo, att, att === 'SI' ? clean_(m.dietary, 200) : '', '', contact, note, now]);
+    rows.push([g.id, g.nome, 'Invitato', g.gruppo, att, att === 'SI' ? clean_(m.dietary, 200) : '', '', note, now]);
     if (att === 'SI' && g.plusOne && m.plus && clean_(m.plus.name, 80)) {
-      rows.push([g.id + '+1', clean_(m.plus.name, 80), '', 'Accompagnatore', g.gruppo, 'SI', clean_(m.plus.dietary, 200), g.nome + ' ' + g.cognome, contact, note, now]);
+      rows.push([g.id + '+1', clean_(m.plus.name, 80), 'Accompagnatore', g.gruppo, 'SI', clean_(m.plus.dietary, 200), g.nome, note, now]);
     } else {
       removePlus.push(g.id + '+1');
     }

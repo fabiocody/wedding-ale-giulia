@@ -22,7 +22,7 @@
     return el;
   }
   const clear = el => { while (el.firstChild) el.removeChild(el.firstChild); };
-  const fullName = p => `${p.nome} ${p.cognome}`.trim();
+  const fullName = p => [p.nome, p.cognome].filter(Boolean).join(' ');
   let uid = 0;
 
   /* ============ API ============ */
@@ -47,13 +47,13 @@
   }
 
   function demoApi() {
-    // Lista di prova: stessa del file apps-script/lista-invitati-esempio.csv (colonne: id,nome,cognome,gruppo,accompagnatore)
+    // Lista di prova: stessa del file apps-script/lista-invitati-esempio.csv (colonne: id,nome,gruppo,accompagnatore)
     const loaded = fetch('apps-script/lista-invitati-esempio.csv').then(r => {
       if (!r.ok) throw new Error('csv');
       return r.text();
     }).then(txt => txt.trim().split(/\r?\n/).slice(1).map((line, i) => {
-      const [, nome, cognome, gruppo, plus] = line.split(',');
-      return { id: 'd' + (i + 1), nome: nome.trim(), cognome: cognome.trim(), gruppo: (gruppo || '').trim(), plusOne: (plus || '').trim().toUpperCase() === 'SI' };
+      const [, nome, gruppo, plus] = line.split(',');
+      return { id: 'd' + (i + 1), nome: nome.trim(), gruppo: (gruppo || '').trim(), plusOne: (plus || '').trim().toUpperCase() === 'SI' };
     }));
     const KEY = 'wedding-demo-answers';
     const store = () => JSON.parse(localStorage.getItem(KEY) || '{}');
@@ -67,7 +67,7 @@
         const guests = await loaded; await wait(150);
         const toks = norm(q).split(/\s+/).filter(Boolean);
         if (toks.join('').length < MIN_QUERY) return { ok: true, results: [] };
-        const results = guests.filter(g => toks.every(t => norm(g.nome + ' ' + g.cognome).includes(t))).slice(0, 8);
+        const results = guests.filter(g => toks.every(t => norm(g.nome).includes(t))).slice(0, 8);
         return { ok: true, results };
       },
       async group(id) {
@@ -76,13 +76,13 @@
         if (!g) return { ok: false };
         const s = store();
         const members = groupOf(guests, g).map(m => ({ ...m, answer: s[m.id] || null, plus: s[m.id + '+1'] || null }));
-        return { ok: true, members, contact: s.contact || '', note: s.note || '' };
+        return { ok: true, members, note: s.note || '' };
       },
       async submit(p) {
         await wait(400);
         const s = store();
         p.members.forEach(m => { s[m.id] = { attending: m.attending, dietary: m.dietary }; if (m.plus) s[m.id + '+1'] = m.plus; else delete s[m.id + '+1']; });
-        s.contact = p.contact; s.note = p.note;
+        s.note = p.note;
         localStorage.setItem(KEY, JSON.stringify(s));
         return { ok: true };
       }
@@ -246,7 +246,7 @@
     );
 
     const first = people[0];
-    const greeting = people.length === 1 ? `Ciao ${first.nome}!` : `Ciao ${people.map(p => p.nome).join(', ').replace(/, ([^,]*)$/, ' e $1')}!`;
+    const greeting = people.length === 1 ? `Ciao ${first.nome}!` : 'Ciao a tutti!';
     root.append(banner(), h('h3', {}, greeting),
       h('p', { class: 'hint' }, people.length > 1 ? 'Puoi rispondere tu per tutti: indica per ciascuno se ci sarà.' : 'Facci sapere se ci sarai.'),
       form);
@@ -261,7 +261,7 @@
 
       const payload = {
         id: gid, hp: hp.value,
-        contact: '', note: state.note.trim(),
+        note: state.note.trim(),
         members: people.map(p => ({
           id: p.id, attending: p.attending,
           dietary: p.attending === 'SI' ? joinDietary(p) : '',
