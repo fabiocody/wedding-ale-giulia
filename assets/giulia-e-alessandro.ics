@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Giulia e Alessandro//Matrimonio//IT
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:matrimonio-giulia-alessandro-20270625@wedding
+DTSTAMP:20261213T100000Z
+DTSTART:20270625T143000Z
+DTEND:20270625T220000Z
+SUMMARY:Matrimonio di Giulia e Alessandro
+LOCATION:Villa San Michele\, Via dei Fontanoni 4\, 26010 Ripalta Cremasca (CR)
+DESCRIPTION:Cerimonia alle 16:30.
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Matrimonio di Giulia e Alessandro tra una settimana
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" role="img" aria-label="Una tavola addobbata davanti a una villa immersa nel verde">
+  <g stroke="#5c1a25" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <!-- sole -->
+    <circle cx="745" cy="105" r="46" fill="#f5cf94"/>
+    <g stroke-width="6"><path d="M745 38v-14M745 172v14M678 105h-14M812 105h14M698 58l-10-10M792 152l10 10M792 58l10-10M698 152l-10 10"/></g>
+    <!-- uccellini -->
+    <g stroke-width="5"><path d="M190 95q10-12 20 0q10-12 20 0"/><path d="M262 66q8-10 16 0q8-10 16 0"/><path d="M330 100q7-9 14 0q7-9 14 0"/></g>
+    <!-- colline -->
+    <path d="M0 300Q150 215 330 270T640 255T900 285V420H0Z" fill="#d3dbb8" stroke="none"/>
+    <path d="M0 300Q150 215 330 270T640 255T900 285"/>
+    <!-- cipressi -->
+    <g fill="#8ea072">
+      <path d="M212 305q-26-60 0-150q26 90 0 150Z"/>
+      <path d="M690 305q-26-60 0-150q26 90 0 150Z"/>
+    </g>
+    <!-- villa: ali -->
+    <rect x="245" y="232" width="100" height="72" fill="#f9e3d3"/>
+    <path d="M232 234L254 206H336L352 234Z" fill="#e0885a"/>
+    <rect x="555" y="232" width="100" height="72" fill="#f9e3d3"/>
+    <path d="M548 234L564 206H646L668 234Z" fill="#e0885a"/>
+    <!-- villa: corpo -->
+    <rect x="330" y="188" width="240" height="116" fill="#f9e3d3"/>
+    <path d="M312 190L450 125L588 190Z" fill="#e0885a"/>
+    <g stroke-width="5"><path d="M395 170q55-20 110 0M370 182q80-30 160 0" opacity=".55"/></g>
+    <!-- finestre -->
+    <g fill="#f4d28a" stroke-width="6">
+      <path d="M278 290V268a17 17 0 0 1 34 0V290Z"/>
+      <path d="M588 290V268a17 17 0 0 1 34 0V290Z"/>
+      <path d="M352 292V248a17 17 0 0 1 34 0V292Z"/>
+      <path d="M514 292V248a17 17 0 0 1 34 0V292Z"/>
+    </g>
+    <path d="M426 304V262a24 24 0 0 1 48 0V304Z" fill="#8a3a44"/>
+    <!-- alberi -->
+    <path d="M120 330V235" />
+    <g fill="#aebb92"><circle cx="120" cy="205" r="52"/><circle cx="76" cy="248" r="40"/><circle cx="165" cy="252" r="42"/></g>
+    <path d="M780 330V240"/>
+    <g fill="#aebb92"><circle cx="780" cy="210" r="52"/><circle cx="822" cy="252" r="40"/><circle cx="738" cy="254" r="40"/></g>
+    <!-- prato -->
+    <path d="M0 335Q220 312 450 332T900 322V540H0Z" fill="#e3e9cd" stroke="none"/>
+    <path d="M0 335Q220 312 450 332T900 322"/>
+    <!-- luci -->
+    <path d="M122 168Q450 335 778 168" stroke-width="5"/>
+    <g fill="#f2c25c" stroke-width="4">
+      <circle cx="194" cy="199" r="8"/><circle cx="258" cy="221" r="8"/><circle cx="322" cy="237" r="8"/><circle cx="386" cy="247" r="8"/>
+      <circle cx="450" cy="251" r="8"/>
+      <circle cx="514" cy="247" r="8"/><circle cx="578" cy="237" r="8"/><circle cx="642" cy="221" r="8"/><circle cx="706" cy="199" r="8"/>
+    </g>
+    <!-- tavola: tovaglia -->
+    <path d="M110 390H790V418V462a34 34 0 0 1-68 0a34 34 0 0 1-68 0a34 34 0 0 1-68 0a34 34 0 0 1-68 0a34 34 0 0 1-68 0a34 34 0 0 1-68 0a34 34 0 0 1-68 0a34 34 0 0 1-68 0a34 34 0 0 1-68 0a34 34 0 0 1-68 0V390Z" fill="#fff8ef"/>
+    <path d="M110 418H790" stroke-width="5"/>
+    <!-- fiorellini sulla tovaglia -->
+    <g stroke-width="5">
+      <g fill="#f0a279"><circle cx="250" cy="446" r="11"/><circle cx="450" cy="448" r="11"/><circle cx="650" cy="446" r="11"/></g>
+      <g fill="#aebb92"><path d="M232 456q-14-2-18-12q12 0 18 12Z"/><path d="M268 456q14-2 18-12q-12 0-18 12Z"/><path d="M432 458q-14-2-18-12q12 0 18 12Z"/><path d="M468 458q14-2 18-12q-12 0-18 12Z"/><path d="M632 456q-14-2-18-12q12 0 18 12Z"/><path d="M668 456q14-2 18-12q-12 0-18 12Z"/></g>
+    </g>
+    <!-- piatti -->
+    <g fill="#ffffff" stroke-width="5">
+      <ellipse cx="175" cy="404" rx="32" ry="9"/><ellipse cx="250" cy="404" rx="32" ry="9"/>
+      <ellipse cx="390" cy="404" rx="32" ry="9"/><ellipse cx="510" cy="404" rx="32" ry="9"/>
+      <ellipse cx="650" cy="404" rx="32" ry="9"/><ellipse cx="725" cy="404" rx="32" ry="9"/>
+    </g>
+    <g stroke="#e0885a" stroke-width="3.5">
+      <ellipse cx="175" cy="404" rx="16" ry="3.5"/><ellipse cx="250" cy="404" rx="16" ry="3.5"/>
+      <ellipse cx="390" cy="404" rx="16" ry="3.5"/><ellipse cx="510" cy="404" rx="16" ry="3.5"/>
+      <ellipse cx="650" cy="404" rx="16" ry="3.5"/><ellipse cx="725" cy="404" rx="16" ry="3.5"/>
+    </g>
+    <!-- calici -->
+    <g stroke-width="5" fill="#fdf6ee">
+      <path d="M203 362q0 22 9 22q9 0 9-22Z"/><path d="M212 384V394M203 394H221"/>
+      <path d="M679 362q0 22 9 22q9 0 9-22Z"/><path d="M688 384V394M679 394H697"/>
+    </g>
+    <!-- candele -->
+    <g stroke-width="5">
+      <rect x="322" y="348" width="16" height="42" fill="#fff8ef"/>
+      <path d="M330 324q10 12 0 24q-10-12 0-24Z" fill="#f2b84e"/>
+      <rect x="562" y="348" width="16" height="42" fill="#fff8ef"/>
+      <path d="M570 324q10 12 0 24q-10-12 0-24Z" fill="#f2b84e"/>
+    </g>
+    <!-- centrotavola -->
+    <g stroke-width="6">
+      <path d="M432 346H468L474 390H426Z" fill="#e8a27c"/>
+      <path d="M450 346V312M444 346L418 330M456 346L482 330M446 346L432 300M454 346L470 300" stroke="#6f7f55" stroke-width="5"/>
+      <g fill="#aebb92" stroke-width="4"><path d="M450 330q-26-4-34 8q22 8 34-8Z"/><path d="M450 330q26-4 34 8q-22 8-34-8Z"/></g>
+      <g fill="#f0a279"><circle cx="450" cy="303" r="16"/><circle cx="414" cy="326" r="14"/><circle cx="486" cy="326" r="14"/><circle cx="430" cy="294" r="11"/><circle cx="472" cy="294" r="11"/></g>
+      <g fill="#f5cf94" stroke-width="3.5"><circle cx="450" cy="303" r="5"/><circle cx="414" cy="326" r="4.5"/><circle cx="486" cy="326" r="4.5"/></g>
+    </g>
+    <!-- erba -->
+    <g stroke="#8ea072" stroke-width="6">
+      <path d="M50 505l-6-22M50 505l2-26M50 505l12-20"/>
+      <path d="M170 520l-6-20M170 520l3-24M170 520l12-18"/>
+      <path d="M330 512l-6-20M330 512l3-24M330 512l12-18"/>
+      <path d="M590 514l-6-20M590 514l3-24M590 514l12-18"/>
+      <path d="M740 506l-6-22M740 506l2-26M740 506l12-20"/>
+      <path d="M850 520l-6-20M850 520l3-24M850 520l12-18"/>
+    </g>
+  </g>
+</svg>

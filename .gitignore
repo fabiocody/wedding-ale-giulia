@@ -1,0 +1,6 @@
+.DS_Store
+.claude/
+# La lista reale degli invitati NON va mai nel repository (il repo è pubblico su GitHub Pages)
+apps-script/lista-invitati*.csv
+!apps-script/lista-invitati-esempio.csv
+*.xlsx
