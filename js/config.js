@@ -4,8 +4,8 @@ window.WEDDING_CONFIG = {
   // Se vuoto il sito funziona in "modalità demo" (nessun dato viene salvato).
   apiUrl: "",
 
-  // Data di scadenza per le conferme, es. "31 marzo 2027". Vuoto = non mostrata.
-  rsvpDeadline: "",
+  // Scadenza per le conferme, scritta come va letta nella frase "entro e non oltre ...". Vuoto = non mostrata.
+  rsvpDeadline: "domenica 23 maggio",
 
   // Data/ora del matrimonio per il conto alla rovescia (25/06/2027 16:30, ora italiana in estate = +02:00)
   weddingDate: "2027-06-25T16:30:00+02:00",

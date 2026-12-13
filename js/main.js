@@ -56,7 +56,7 @@
   if (cfg.rsvpDeadline) {
     const el = $('#rsvp-deadline');
     el.hidden = false;
-    el.textContent = `Vi chiediamo di rispondere entro il ${cfg.rsvpDeadline}.`;
+    el.textContent = `La conferma va inviata entro e non oltre ${cfg.rsvpDeadline}.`;
   }
 
   /* ---- Regalo ---- */
