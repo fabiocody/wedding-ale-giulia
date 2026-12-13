@@ -1,5 +1,5 @@
 /**
- * Backend RSVP — Google Apps Script collegato a un Google Sheet.
+ * Backend RSVP - Google Apps Script collegato a un Google Sheet.
  *
  * Fogli:
  *  - "Invitati"  (li compili tu): id | nome | cognome | gruppo | accompagnatore | risposta (formula automatica)
@@ -28,16 +28,21 @@ function onOpen() {
 function setup() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
 
-  let g = ss.getSheetByName(SHEET_GUESTS) || ss.insertSheet(SHEET_GUESTS);
+  // crea prima tutti i fogli, cosi le formule possono riferirsi agli altri
+  const g = ss.getSheetByName(SHEET_GUESTS) || ss.insertSheet(SHEET_GUESTS);
+  const r = ss.getSheetByName(SHEET_RESP) || ss.insertSheet(SHEET_RESP);
+  const s = ss.getSheetByName(SHEET_SUMMARY) || ss.insertSheet(SHEET_SUMMARY);
+  const first = ss.getSheetByName('Foglio1') || ss.getSheetByName('Foglio 1') || ss.getSheetByName('Sheet1');
+  if (first && ss.getSheets().length > 1) ss.deleteSheet(first);
+
   g.getRange('A1:E1').setValues([['id', 'nome', 'cognome', 'gruppo', 'accompagnatore']]);
-  g.getRange('F1').setFormula('=ARRAYFORMULA({"risposta"; IF(A2:A="",,IFERROR(VLOOKUP(A2:A,' + SHEET_RESP + '!A:F,6,FALSE),"In attesa"))})');
+  setFormula_(g.getRange('F1'), '=ARRAYFORMULA({"risposta"; IF(A2:A="",,IFERROR(VLOOKUP(A2:A,' + SHEET_RESP + '!A:F,6,FALSE),"In attesa"))})');
   g.getRange('A1:F1').setFontWeight('bold').setBackground('#f7e5dd');
   g.setFrozenRows(1);
-  g.getRange('H1').setValue('Come compilare: una riga per persona. "gruppo" = stessa parola per chi risponde insieme (es. Famiglia Rossi); lascialo vuoto se è solo. "accompagnatore" = scrivi SI se ha diritto a un +1. L\'id si compila da solo.')
+  g.getRange('H1').setValue('Come compilare: una riga per persona. "gruppo" = stessa parola per chi risponde insieme (es. Famiglia Rossi); lascialo vuoto se \u00e8 solo. "accompagnatore" = scrivi SI se ha diritto a un +1. L\'id si compila da solo.')
     .setFontStyle('italic').setWrap(false);
   g.setColumnWidths(1, 1, 90); g.setColumnWidths(2, 3, 150); g.setColumnWidth(5, 120); g.setColumnWidth(6, 110);
 
-  let r = ss.getSheetByName(SHEET_RESP) || ss.insertSheet(SHEET_RESP);
   r.getRange(1, 1, 1, RESP_HEADERS.length).setValues([RESP_HEADERS]).setFontWeight('bold').setBackground('#f7e5dd');
   r.setFrozenRows(1);
   r.setColumnWidths(1, 1, 90); r.setColumnWidths(2, 3, 130); r.setColumnWidth(7, 240); r.setColumnWidth(8, 140); r.setColumnWidth(9, 160); r.setColumnWidth(10, 280); r.setColumnWidth(11, 130);
@@ -47,7 +52,6 @@ function setup() {
     SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('NO').setBackground('#f4cccc').setRanges([rng]).build()
   ]);
 
-  let s = ss.getSheetByName(SHEET_SUMMARY) || ss.insertSheet(SHEET_SUMMARY);
   s.clear();
   const rows = [
     ['Persone in lista', '=COUNTA(' + SHEET_GUESTS + '!B2:B)'],
@@ -57,11 +61,27 @@ function setup() {
     ['Invitati ancora in attesa', '=COUNTIF(' + SHEET_GUESTS + '!F2:F,"In attesa")'],
     ['Presenti con restrizioni alimentari', '=COUNTIFS(' + SHEET_RESP + '!F2:F,"SI",' + SHEET_RESP + '!G2:G,"<>")']
   ];
-  rows.forEach((row, i) => { s.getRange(i + 1, 1).setValue(row[0]); s.getRange(i + 1, 2).setFormula(row[1]); });
+  rows.forEach((row, i) => { s.getRange(i + 1, 1).setValue(row[0]); setFormula_(s.getRange(i + 1, 2), row[1]); });
   s.getRange('A1:A6').setFontWeight('bold'); s.setColumnWidth(1, 330);
 
   ensureIds_();
   SpreadsheetApp.getUi().alert('Fogli pronti! Ora compila "Invitati" e pubblica la web app (vedi README).');
+}
+
+// Scrive una formula (scritta con le virgole, stile inglese). Se il foglio e in una lingua che usa il
+// punto e virgola come separatore (es. italiano) e la formula va in errore, la riscrive con ";".
+function setFormula_(range, formula) {
+  range.setFormula(formula);
+  SpreadsheetApp.flush();
+  if (/^#(ERROR|ERRORE)/i.test(String(range.getDisplayValue()))) {
+    let out = '', quoted = false;
+    for (const ch of formula) {
+      if (ch === '"') quoted = !quoted;
+      out += (ch === ',' && !quoted) ? ';' : ch;
+    }
+    range.setFormula(out);
+    SpreadsheetApp.flush();
+  }
 }
 
 /* ============ Endpoint ============ */
@@ -96,10 +116,10 @@ function json_(obj) {
 /* ============ Dati ============ */
 
 function norm_(s) {
-  return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
+  return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
 }
 
-// Neutralizza formule e limita la lunghezza di ciò che arriva dal sito
+// Neutralizza formule e limita la lunghezza di cio che arriva dal sito
 function clean_(v, max) {
   let s = String(v == null ? '' : v).replace(/[\r\n\t]+/g, ' ').trim().slice(0, max);
   if (/^[=+\-@]/.test(s)) s = "'" + s;
