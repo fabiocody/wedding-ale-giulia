@@ -286,8 +286,9 @@
     const lines = [];
     people.forEach(p => {
       const m = payload.members.find(x => x.id === p.id);
-      lines.push(h('li', {}, `${fullName(p)} — ${m.attending === 'SI' ? 'ci sarà' : 'non ci sarà'}`));
-      if (m.plus) lines.push(h('li', {}, `${m.plus.name} (accompagnatore) — ci sarà`));
+      const diet = d => (d ? h('small', {}, `Esigenze alimentari: ${d}`) : null);
+      lines.push(h('li', {}, `${fullName(p)} — ${m.attending === 'SI' ? 'ci sarà' : 'non ci sarà'}`, diet(m.dietary)));
+      if (m.plus) lines.push(h('li', {}, `${m.plus.name} (accompagnatore) — ci sarà`, diet(m.plus.dietary)));
     });
     root.append(banner(), h('div', { class: 'done' },
       h('h3', {}, anyYes ? 'Grazie, ci vediamo il 25 giugno!' : 'Grazie per averci risposto'),
