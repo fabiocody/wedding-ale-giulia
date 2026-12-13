@@ -195,7 +195,7 @@
         plus: { enabled: !!m.plus, name: (m.plus && m.plus.name) || '', chips: pd.chips, text: pd.text }
       };
     });
-    const state = { contact: data.contact || '', note: data.note || '' };
+    const state = { note: data.note || '' };
     const status = h('p', { class: 'status', role: 'status' });
     const hp = h('input', { type: 'text', name: 'website', tabindex: '-1', autocomplete: 'off' });
     const submitBtn = h('button', { class: 'btn', type: 'submit' }, 'Invia conferma');
@@ -238,8 +238,6 @@
 
     const form = h('form', { novalidate: true, onsubmit: onSubmit },
       holder,
-      h('label', { class: 'field' }, h('span', {}, 'Telefono o email (facoltativo)'),
-        h('input', { type: 'text', maxlength: 100, value: state.contact, autocomplete: 'off', placeholder: 'Per eventuali comunicazioni', oninput: e => (state.contact = e.target.value) })),
       h('label', { class: 'field' }, h('span', {}, 'Un messaggio per noi (facoltativo)'),
         h('textarea', { maxlength: 500, oninput: e => (state.note = e.target.value) }, state.note)),
       h('div', { class: 'hp', 'aria-hidden': 'true' }, hp),
@@ -263,7 +261,7 @@
 
       const payload = {
         id: gid, hp: hp.value,
-        contact: state.contact.trim(), note: state.note.trim(),
+        contact: '', note: state.note.trim(),
         members: people.map(p => ({
           id: p.id, attending: p.attending,
           dietary: p.attending === 'SI' ? joinDietary(p) : '',
