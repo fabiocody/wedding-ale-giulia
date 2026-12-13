@@ -4,6 +4,40 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+  /* ---- Scroll morbido verso le sezioni (partenza e arrivo graduali) ---- */
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let scrollAnim = 0;
+  const easeInOut = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  function smoothScrollTo(y) {
+    cancelAnimationFrame(scrollAnim);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const target = Math.max(0, Math.min(y, max));
+    const start = window.scrollY, dist = target - start;
+    if (Math.abs(dist) < 2) return;
+    if (reduceMotion.matches) { window.scrollTo(0, target); return; }
+    const dur = Math.min(1800, Math.max(800, Math.abs(dist) * 0.5));
+    const t0 = performance.now();
+    const step = now => {
+      const p = Math.min(1, (now - t0) / dur);
+      window.scrollTo(0, start + dist * easeInOut(p));
+      if (p < 1) scrollAnim = requestAnimationFrame(step);
+    };
+    scrollAnim = requestAnimationFrame(step);
+  }
+  // se l'utente scorre da solo durante l'animazione, la interrompiamo
+  ['wheel', 'touchstart', 'keydown'].forEach(ev => window.addEventListener(ev, () => cancelAnimationFrame(scrollAnim), { passive: true }));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const id = decodeURIComponent(a.getAttribute('href').slice(1));
+    const el = id ? document.getElementById(id) : document.body;
+    if (!el) return;
+    e.preventDefault();
+    const offset = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    smoothScrollTo(id ? el.getBoundingClientRect().top + window.scrollY - offset : 0);
+    history.replaceState(null, '', id ? '#' + id : location.pathname + location.search);
+  });
+
   /* ---- Voce di menu attiva in base alla sezione visibile ---- */
   const links = new Map($$('[data-link]').map(a => [a.dataset.link, a]));
   const sections = ['home', 'programma', 'regalo', 'rsvp'].map(id => document.getElementById(id));

@@ -16,7 +16,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; }
+html:not(.js) { scroll-behavior: smooth; } /* senza JavaScript: scroll del browser; con JS lo gestisce main.js */
 body {
   margin: 0;
   font-family: var(--ff-serif);
