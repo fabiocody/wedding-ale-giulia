@@ -61,12 +61,21 @@
 
   /* ---- Regalo ---- */
   const g = cfg.gift || {};
-  if (g.destination) {
-    $('#gift-text').textContent = `Se desiderate farci un dono, ci aiuterete a realizzare il nostro viaggio di nozze in ${g.destination}: ogni contributo diventerà un ricordo che porteremo per sempre con noi.`;
-  }
   const box = $('#gift-box');
-  const rows = [['Intestatario', g.holder], ['IBAN', g.iban], ['Causale', g.reason]].filter(r => r[1]);
-  if (g.iban) {
+  const addActions = (cls, links, extra) => {
+    const actions = document.createElement('div');
+    actions.className = 'gift__actions';
+    if (extra) actions.append(extra);
+    (links || []).forEach(l => {
+      const a = document.createElement('a');
+      a.className = cls; a.href = l.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = l.label;
+      actions.append(a);
+    });
+    if (actions.childNodes.length) box.append(actions);
+  };
+
+  if (g.iban || g.holder) {
+    const rows = [['Intestato a', g.holder], ['IBAN', g.iban], ['Causale', g.iban && g.reason]].filter(r => r[1]);
     const dl = document.createElement('dl');
     dl.style.margin = '0';
     rows.forEach(([k, v]) => {
@@ -78,31 +87,24 @@
       dl.append(row);
     });
     box.append(dl);
-    const actions = document.createElement('div');
-    actions.className = 'gift__actions';
-    const copy = document.createElement('button');
-    copy.type = 'button'; copy.className = 'btn btn--small'; copy.textContent = 'Copia IBAN';
-    copy.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(g.iban.replace(/\s+/g, '')); copy.textContent = 'Copiato ✓'; }
-      catch { copy.textContent = 'Copia a mano ↑'; }
-      setTimeout(() => (copy.textContent = 'Copia IBAN'), 2500);
-    });
-    actions.append(copy);
-    (g.links || []).forEach(l => {
-      const a = document.createElement('a');
-      a.className = 'btn btn--small btn--ghost'; a.href = l.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = l.label;
-      actions.append(a);
-    });
-    box.append(actions);
+    if (g.iban) {
+      const copy = document.createElement('button');
+      copy.type = 'button'; copy.className = 'btn btn--small'; copy.textContent = 'Copia IBAN';
+      copy.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(g.iban.replace(/\s+/g, '')); copy.textContent = 'Copiato ✓'; }
+        catch { copy.textContent = 'Copia a mano ↑'; }
+        setTimeout(() => (copy.textContent = 'Copia IBAN'), 2500);
+      });
+      addActions('btn btn--small btn--ghost', g.links, copy);
+    } else {
+      const p = document.createElement('p');
+      p.className = 'gift__soon';
+      p.textContent = 'L’IBAN arriverà presto.';
+      box.append(p);
+      addActions('btn btn--small', g.links);
+    }
   } else if ((g.links || []).length) {
-    const actions = document.createElement('div');
-    actions.className = 'gift__actions';
-    g.links.forEach(l => {
-      const a = document.createElement('a');
-      a.className = 'btn btn--small'; a.href = l.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = l.label;
-      actions.append(a);
-    });
-    box.append(actions);
+    addActions('btn btn--small', g.links);
   } else {
     const p = document.createElement('p');
     p.className = 'gift__soon';

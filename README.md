@@ -91,7 +91,7 @@ Il sito funziona sia sul dominio sia su `github.io`: tutti i percorsi sono relat
 ## Cosa personalizzare
 
 - **Orari del programma, dress code, come arrivare, alloggi**: in `index.html` (sezione `#programma`). Quelli presenti sono segnaposto da verificare.
-- **IBAN, intestatario, destinazione del viaggio, link Satispay/PayPal, contatti, scadenza RSVP**: `js/config.js`.
+- **IBAN, link Satispay/PayPal, contatti, scadenza RSVP** (l'intestatario è già impostato): `js/config.js`.
 - **Altre foto**: copia il file in `assets/img/` e aggiungi un `<figure>` nella galleria in `index.html`. Ridimensiona a ~1600 px di larghezza (JPEG qualità ~80).
 - **Colori**: variabili CSS in cima a `css/style.css`.
 

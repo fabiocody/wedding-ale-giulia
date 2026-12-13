@@ -15,9 +15,8 @@ window.WEDDING_CONFIG = {
 
   // Regalo / viaggio di nozze. I campi vuoti non vengono mostrati.
   gift: {
-    destination: "",   // es. "Giappone" (se vuoto: "il nostro viaggio di nozze")
-    holder: "",        // intestatario del conto
-    iban: "",          // IBAN per il bonifico
+    holder: "Campus Alessandro, Codiglioni Giulia",  // intestatario del conto
+    iban: "IT85 E083 8632 4600 0000 0432 174",  // IBAN per il bonifico
     reason: "Regalo di nozze Giulia e Alessandro",
     links: []          // es. [{ label: "Satispay", url: "https://..." }, { label: "PayPal", url: "https://paypal.me/..." }]
   }
