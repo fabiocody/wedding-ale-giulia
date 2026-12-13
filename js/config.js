@@ -2,7 +2,7 @@
 window.WEDDING_CONFIG = {
   // URL della web app Google Apps Script (termina con /exec). Vedi README.md.
   // Se vuoto il sito funziona in "modalità demo" (nessun dato viene salvato).
-  apiUrl: "",
+  apiUrl: "https://script.google.com/macros/s/AKfycbyMDTKWYlfe5jtPj-iJMAr7JfoNB88JO1tLSPtyx2hapfPkoBhTnnT-6NyqvoZUKsLY/exec",
 
   // Scadenza per le conferme, scritta come va letta nella frase "entro e non oltre ...". Vuoto = non mostrata.
   rsvpDeadline: "domenica 23 maggio",
