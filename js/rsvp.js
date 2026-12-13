@@ -18,7 +18,7 @@
       else if (k === 'value') el.value = v;
       else el.setAttribute(k, v === true ? '' : v);
     }
-    kids.flat().forEach(c => el.append(c instanceof Node ? c : document.createTextNode(c)));
+    kids.flat().forEach(c => { if (c == null || c === false) return; el.append(c instanceof Node ? c : document.createTextNode(c)); });
     return el;
   }
   const clear = el => { while (el.firstChild) el.removeChild(el.firstChild); };
@@ -47,35 +47,35 @@
   }
 
   function demoApi() {
-    const guests = [
-      { id: 'd1', nome: 'Mario', cognome: 'Rossi', gruppo: 'Famiglia Rossi', plusOne: false },
-      { id: 'd2', nome: 'Laura', cognome: 'Bianchi', gruppo: 'Famiglia Rossi', plusOne: false },
-      { id: 'd3', nome: 'Sofia', cognome: 'Rossi', gruppo: 'Famiglia Rossi', plusOne: false },
-      { id: 'd4', nome: 'Luca', cognome: 'Verdi', gruppo: '', plusOne: true },
-      { id: 'd5', nome: 'Anna', cognome: 'Neri', gruppo: '', plusOne: false },
-      { id: 'd6', nome: 'Marco', cognome: 'Bianchi', gruppo: 'Marco e Chiara', plusOne: false },
-      { id: 'd7', nome: 'Chiara', cognome: 'Gialli', gruppo: 'Marco e Chiara', plusOne: false }
-    ];
+    // Lista di prova: stessa del file apps-script/lista-invitati-esempio.csv (colonne: id,nome,cognome,gruppo,accompagnatore)
+    const loaded = fetch('apps-script/lista-invitati-esempio.csv').then(r => {
+      if (!r.ok) throw new Error('csv');
+      return r.text();
+    }).then(txt => txt.trim().split(/\r?\n/).slice(1).map((line, i) => {
+      const [, nome, cognome, gruppo, plus] = line.split(',');
+      return { id: 'd' + (i + 1), nome: nome.trim(), cognome: cognome.trim(), gruppo: (gruppo || '').trim(), plusOne: (plus || '').trim().toUpperCase() === 'SI' };
+    }));
     const KEY = 'wedding-demo-answers';
     const store = () => JSON.parse(localStorage.getItem(KEY) || '{}');
-    const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+    const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
     const wait = ms => new Promise(r => setTimeout(r, ms));
-    const groupOf = g => guests.filter(x => (g.gruppo ? x.gruppo === g.gruppo : x.id === g.id));
+    const groupOf = (guests, g) => guests.filter(x => (g.gruppo ? x.gruppo === g.gruppo : x.id === g.id));
     return {
       demo: true,
+      reset() { localStorage.removeItem(KEY); },
       async search(q) {
-        await wait(150);
+        const guests = await loaded; await wait(150);
         const toks = norm(q).split(/\s+/).filter(Boolean);
         if (toks.join('').length < MIN_QUERY) return { ok: true, results: [] };
         const results = guests.filter(g => toks.every(t => norm(g.nome + ' ' + g.cognome).includes(t))).slice(0, 8);
         return { ok: true, results };
       },
       async group(id) {
-        await wait(150);
+        const guests = await loaded; await wait(150);
         const g = guests.find(x => x.id === id);
         if (!g) return { ok: false };
         const s = store();
-        const members = groupOf(g).map(m => ({ ...m, answer: s[m.id] || null, plus: s[m.id + '+1'] || null }));
+        const members = groupOf(guests, g).map(m => ({ ...m, answer: s[m.id] || null, plus: s[m.id + '+1'] || null }));
         return { ok: true, members, contact: s.contact || '', note: s.note || '' };
       },
       async submit(p) {
@@ -101,7 +101,9 @@
 
   /* ============ Viste ============ */
   function banner() {
-    return api.demo ? h('div', { class: 'demo-banner' }, 'Modalità demo: i dati non vengono inviati a nessun server. Prova a cercare “Rossi”, “Bianchi” o “Verdi”.') : null;
+    return api.demo ? h('div', { class: 'demo-banner' },
+      'Modalità demo: i dati non vengono inviati a nessun server. Prova a cercare “Rossi” (famiglia), “Verdi” (con +1), “Bianchi” (coppia), “Nicolò”.',
+      ' ', h('button', { type: 'button', class: 'linklike', onclick: () => { api.reset(); viewSearch(); } }, 'Cancella le risposte di prova')) : document.createDocumentFragment();
   }
 
   function viewSearch() {
